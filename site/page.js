@@ -51,8 +51,6 @@ function render() {
     return b;
   }));
 
-  // 사이트에는 잉크 기본 스타일만 있어 볼드와 기울임은 깨끗한 서체로 보인다
-  $id('hero').style.fontFamily = direct || pick.bold || pick.italic ? '' : `"${family} Ink", "${family}", serif`;
   const w = $id('dl-woff');
   w.href = pathOf();
   w.textContent = `${nameOf(pick.face, pick.sets)}${direct ? '' : ' ' + styleName()} WOFF2 (${direct ? 19 : KB[fileOf() + '.woff2']} KB)`;
@@ -61,7 +59,8 @@ function render() {
   area.style.fontWeight = area.style.fontStyle = tsInk && !direct ? 'normal' : '';      // 사이트에는 잉크 기본 스타일만 있다
   $id('ts-ink').disabled = direct;
   if (!direct) lastLab = pick.face;        // 직결은 활자 데이터가 없어 체험은 마지막 서체로 남는다
-  FontLab.set({ sets: pick.sets, name: lastLab, bold: pick.bold, italic: pick.italic });
+  const now = { sets: pick.sets, name: lastLab, bold: pick.bold, italic: pick.italic };
+  FontLab.set(now); Hero.set(now).catch((e) => console.error(e));
 }
 $id('ts-ink').onclick = (e) => { tsInk = !tsInk; e.target.classList.toggle('active', tsInk); e.target.setAttribute('aria-pressed', tsInk); render(); };
 $id('pk-sets').addEventListener('click', (e) => { if (e.target.dataset.v) { pick.sets = +e.target.dataset.v; render(); } });
@@ -111,7 +110,7 @@ function syncSound() {
   $id('sound-label').textContent = on ? '소리 켬' : '소리 끔';
 }
 function toggleSound() { window.OrotTypewriter?.toggle(); syncSound(); }
-for (const el of [$id('hero'), area, $id('ink-text')]) el.addEventListener('keydown', (e) => {
+for (const el of [area, $id('ink-text')]) el.addEventListener('keydown', (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || !(e.key.length === 1 || ['Enter', 'Backspace', 'Process'].includes(e.key))) return;
   window.OrotTypewriter?.playKey({ Enter: 'enter', ' ': 'space', Backspace: 'backspace' }[e.key] || 'char');
 });
@@ -151,32 +150,6 @@ document.querySelectorAll('[data-zip]').forEach((a) => {
   a.textContent = (n === 'Orot-web' ? '웹용 WOFF2 전체' : n.endsWith('-Ink') ? '잉크 서체 받기' : '서체 받기') + ` (${mb} MB)`;
 });
 showGlyphs('jamo'); drawSamples(); syncSound(); render();
-
-// 첫 화면: 받침 없는 글자를 찍고 받침을 더한다. 찍는 자리는 그대로고 종이만 밀린다.
-{
-  const hero = $id('hero'), text = hero.textContent, steps = [];
-  [...text].forEach((ch, i) => {
-    const k = ch.codePointAt(0) - 0xac00, before = text.slice(0, i);
-    if (k >= 0 && k < 11172 && k % 28) steps.push(before + String.fromCodePoint(0xac00 + k - k % 28));
-    if (ch !== ' ') steps.push(before + ch);
-  });
-  // 잉크 서체가 늦게 오면 움직임 없이 바뀌기만 한다
-  const late = new Promise((r) => setTimeout(r, 1800, 'late'));
-  Promise.race([document.fonts.load('100px "Orot Sebeol Serif Ink"', text), late]).then((got) => {
-    if (got === 'late' || matchMedia('(prefers-reduced-motion: reduce)').matches || document.activeElement === hero) return;
-    const ink = document.createRange();
-    let timer;
-    const stop = () => { clearInterval(timer); hero.classList.remove('typing'); hero.style.transform = ''; hero.textContent = text; removeEventListener('pointerdown', stop); };
-    hero.classList.add('typing'); hero.textContent = '\u200b';
-    timer = setInterval(() => {
-      if (!steps.length) return stop();
-      hero.textContent = steps.shift();
-      ink.selectNodeContents(hero);
-      hero.style.transform = `translateX(${Math.max(0, hero.clientWidth - ink.getBoundingClientRect().width)}px)`;
-    }, 150);
-    addEventListener('pointerdown', stop);
-  }).catch(() => {});
-}
 
 // 고르기 줄은 내려 읽을 때 접히고 올리면 다시 나온다
 {

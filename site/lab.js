@@ -307,6 +307,7 @@
 
   let face = null;
   window.FontLab = {
+    load, compose,
     set(next) {                              // {sets, name, bold, italic}
       const first = !face;
       face = { ...next };

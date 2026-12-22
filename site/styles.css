@@ -1,3 +1,6 @@
+/* 오롯은 글자가 작게 앉아, 화면 안내에 쓸 때 한글만 키운다 */
+@font-face { font-family: "Orot UI"; font-weight: 400; src: url("../web/OrotNebeol-Sans.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
+@font-face { font-family: "Orot UI"; font-weight: 700; src: url("../web/OrotNebeol-Sans-Bold.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
 @font-face {
   font-family: "Orot Direct";
   src: url("OrotDirect.woff2") format("woff2");
@@ -6,10 +9,10 @@
   font-display: swap;
 }
 :root {
-  --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font: "Orot UI", "Orot Nebeol Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   /* 오롯세벌·오롯네벌의 @font-face는 web/orot.css에 있다 */
   --direct: "Orot Sebeol Serif", "Noto Serif KR", Georgia, serif;
-  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --mono: var(--font);
 
   /* Strictly 3 inks on paper: Bond Paper, Carbon Ink, Red Typewriter Ribbon */
   --paper: #f4f4f1;
@@ -773,10 +776,7 @@ input[type="range"] { accent-color: var(--ribbon); cursor: pointer; }
 .btn { min-height: 44px; border-radius: 999px; padding: 9px 22px; font-size: 15.5px; } .btn-sm { min-height: 36px; padding: 6px 16px; font-size: 14px; }
 .seg, .toggle-pill, .text-in { border-radius: 999px; } .seg button { min-height: 44px; padding: 0 16px; font-size: 15px; } .toggle-pill, .text-in { min-height: 44px; font-size: 15px; } .text-in { font-size: 16px; }
 
-.poster { background: var(--key); padding: clamp(10px, 2vw, 28px) 0 clamp(28px, 4vw, 52px); overflow: hidden; }
-.poster h1 { margin: 0 0 clamp(20px, 3vw, 40px); min-height: 1.12em; font-family: var(--direct); font-weight: var(--fw); font-style: var(--fs); font-size: min(27.5vw, 390px); line-height: 1.12; letter-spacing: 0; outline: none; overflow-wrap: anywhere; }
-.poster h1.typing { white-space: nowrap; transition: transform 0.09s ease-out; }
-.poster h1:focus-visible { box-shadow: 0 3px 0 var(--ribbon); }
+.poster { background: var(--key); padding: 0 0 22px; }
 .poster-foot { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; flex-wrap: wrap; }
 .poster p { margin: 0; max-width: 33em; font-size: 18px; line-height: 1.6; }
 
@@ -830,7 +830,6 @@ html { scroll-padding-top: 24px; } .sec { scroll-margin-top: 0; }
 .lab svg { max-height: max(200px, calc(100svh - 460px)); }
 #styles .lab svg { max-height: max(200px, calc(100svh - 590px)) !important; }
 #ink .ink-text { padding-bottom: 20px; font-size: clamp(50px, min(11.6vw, 24svh), 176px); }
-.poster h1 { font-size: min(24vw, 52svh, 340px); }
 .face-card { padding-block: 10px; } .face-sample { font-size: clamp(38px, min(8vw, 13svh), 120px); line-height: 1.16; }
 @media (max-width: 820px) { .picker .seg button { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .picker { transition: none; } }
@@ -838,7 +837,6 @@ html { scroll-padding-top: 24px; } .sec { scroll-margin-top: 0; }
 
 /* ── 말 대신 글자 ───────────── */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.poster h1 { font-feature-settings: "ss04"; }
 #faces { padding: 0; } #faces .wrap { max-width: none; padding: 0; }
 .face-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 max(4vw, 18px); overflow: hidden; }
 .face-card:first-child { border-top: 0; }
@@ -851,3 +849,33 @@ html { scroll-padding-top: 24px; } .sec { scroll-margin-top: 0; }
 .dl h3 { margin-bottom: 20px; }
 @media (max-width: 820px) { .face-sample { font-size: 18.6vw; } .face-card b { font-size: 14px; } .face-card { display: flex; padding-block: 0; } .lab svg, .duel svg { max-height: 46svh; } }
 .u-letter { font-size: clamp(28px, 3.7vw, 48px); }
+#hero { display: block; width: 100%; height: clamp(170px, min(calc(100svh - 236px), 46vw), 700px); margin-bottom: 22px; }
+
+/* ── 화면의 글자도 모두 오롯. 글자 폭이 좁아 보통 서체보다 크게 쓴다 ───────────── */
+body { font-family: var(--font); font-size: 17px; }
+button, input, textarea, select, pre, code { font-family: var(--font); }
+.nav-link, .btn, .seg button, .picker .seg button, .toggle-pill, .text-in, .keycap, .sheet-tab, .tester-controls, .tester-controls span, .sound-btn, .loupe-code { font-family: var(--font) !important; font-size: 16px; letter-spacing: 0; }
+.seg button, .picker .seg button { padding: 0 15px; } .btn { padding: 9px 22px; } .btn-sm { font-size: 16px; }
+.brand { font-size: 30px; } #pick-name, .uses figcaption, .mx-stage figcaption, #st-count, .dl-more, .meta-note { font-size: 15px; font-family: var(--font); color: var(--ink-2); }
+.poster p, .sec-head p, .spec-val p, .spec-key, .dl p, #download .dl p, .duel p, .duel h3, .knobs strong, .lab-say { font-size: 18px; line-height: 1.55; font-family: var(--font); }
+#install .spec-val p, .spec-val p { font-size: 18px; } .footer { font-size: 16px; } #css-snippet { overflow-x: auto; font-size: 15px; line-height: 1.5; }
+.sec-head h2 { font-size: clamp(42px, 5.6vw, 76px); margin: 0 0 4px; line-height: 1.16; font-weight: 400; font-style: normal; }
+#faces .sec-head { padding: clamp(28px, 4vw, 52px) max(4vw, 18px) 0; margin-bottom: 14px; } #faces .face-card:first-child { border-top: 2px solid var(--ink); }
+.face-card b { font-size: 19px; font-weight: 700; }
+#uses h2 { font-family: "Orot Nebeol Song", serif; } #ink h2 { font-family: "Orot Sebeol Serif Ink", "Orot Sebeol Serif", serif; } #tester h2 { font-family: "Orot Sebeol Slab", serif; } #strike h2 { font-family: "Orot Nebeol Serif", serif; }
+#sets h2 { font-family: "Orot Nebeol Sans", sans-serif; } #styles h2 { font-family: "Orot Sebeol Serif", serif; font-weight: 700; } #glyphs h2 { font-family: "Orot Sebeol Song", serif; } #install h2 { font-family: "Orot Nebeol Slab", serif; } #download h2 { font-family: "Orot Sebeol Serif", serif; }
+.st-label { font: 30px var(--font); }
+.lab svg { max-height: max(240px, calc(100svh - 440px)); } .duel svg { max-height: max(220px, calc(100svh - 500px)); } #styles .lab svg { max-height: max(220px, calc(100svh - 500px)) !important; }
+@media (max-width: 820px) {
+  body, .poster p, .sec-head p, .spec-val p, #install .spec-val p, .dl p, #download .dl p { font-size: 16px; } .brand { font-size: 19px; } .face-card b { font-size: 15px; }
+  .lab svg, .duel svg { max-height: 46svh; }
+}
+/* 오롯 한글은 줄에서 위쪽에 앉는다. 버튼 안에서는 그만큼 내리고, 띄어쓰기는 키운 한글에 맞춘다 */
+html { scroll-padding-top: 52px; }
+body, button, input { word-spacing: 0.16em; }
+.poster h1, .hero-type, .tester-area, .ink-text, .face-sample, .sec-head h2, .dl h3, #css-snippet, .uses figure > :not(figcaption) { word-spacing: 0; }
+.btn, .seg button, .picker .seg button, .toggle-pill, .sound-btn, .sheet-tab { padding-top: 11px; padding-bottom: 5px; line-height: 1.35; }
+.tester-controls .ctrl-group > span:first-child { position: relative; top: 4px; }
+.sec-head p, .dl p, #download .dl p, .spec-val p, #pick-name, .uses figcaption, .meta-note, .ctrl-group span { color: var(--ink); }
+#ink .sec-head p, #ink .meta-note { color: #e9e4d6; }
+@media (max-width: 820px) { .face-sample { font-size: 15.4vw; } .face-card { gap: 10px; } .face-card b { white-space: nowrap; } }
