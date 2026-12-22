@@ -31,6 +31,7 @@ let lastLab = 'Serif', tsInk = false;
 const area = $id('tester-area'), stage = $id('tester-stage');
 function render() {
   const direct = isDirect(), main = $id('top').style, family = familyOf(pick.face, pick.sets);
+  $id('top').dataset.sets = pick.sets;
   main.setProperty('--direct', `"${family}", var(--font)`);
   main.setProperty('--fw', pick.bold && !direct ? 700 : 400);
   main.setProperty('--fs', pick.italic && !direct ? 'italic' : 'normal');

@@ -1,6 +1,8 @@
 /* 오롯은 글자가 작게 앉아, 화면 안내에 쓸 때 한글만 키운다 */
-@font-face { font-family: "Orot UI"; font-weight: 400; src: url("../web/OrotNebeol-Sans.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
-@font-face { font-family: "Orot UI"; font-weight: 700; src: url("../web/OrotNebeol-Sans-Bold.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
+@font-face { font-family: "Orot UI 3"; font-weight: 400; src: url("../web/OrotSebeol-Sans.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
+@font-face { font-family: "Orot UI 4"; font-weight: 400; src: url("../web/OrotNebeol-Sans.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
+@font-face { font-family: "Orot UI 3"; font-weight: 700; src: url("../web/OrotSebeol-Sans-Bold.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
+@font-face { font-family: "Orot UI 4"; font-weight: 700; src: url("../web/OrotNebeol-Sans-Bold.woff2") format("woff2"); size-adjust: 150%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }
 @font-face {
   font-family: "Orot Direct";
   src: url("OrotDirect.woff2") format("woff2");
@@ -9,7 +11,7 @@
   font-display: swap;
 }
 :root {
-  --font: "Orot UI", "Orot Nebeol Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Orot UI 3", "Orot Sebeol Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   /* 오롯세벌·오롯네벌의 @font-face는 web/orot.css에 있다 */
   --direct: "Orot Sebeol Serif", "Noto Serif KR", Georgia, serif;
   --mono: var(--font);
@@ -879,3 +881,6 @@ body, button, input { word-spacing: 0.16em; }
 .sec-head p, .dl p, #download .dl p, .spec-val p, #pick-name, .uses figcaption, .meta-note, .ctrl-group span { color: var(--ink); }
 #ink .sec-head p, #ink .meta-note { color: #e9e4d6; }
 @media (max-width: 820px) { .face-sample { font-size: 15.4vw; } .face-card { gap: 10px; } .face-card b { white-space: nowrap; } }
+/* 안내 글자는 고른 벌식을 따르고, 견주거나 받는 칸은 늘 자기 서체로 쓴다 */
+[data-sets="3"] { --font: "Orot UI 3", "Orot Sebeol Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --mono: var(--font); font-family: var(--font); }
+[data-sets="4"] { --font: "Orot UI 4", "Orot Nebeol Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; --mono: var(--font); font-family: var(--font); }
