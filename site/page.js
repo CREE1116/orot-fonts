@@ -4,11 +4,11 @@ const KB = window.OROT_KB || {};
 
 // ── 고르기 ──
 const FACES = {
-  Serif: ['명조', '본명조에서. 붓의 부리가 남은 기본 서체'],
-  Slab: ['슬래브', '함렛에서. 획이 고르고 단단해 긴 글에 좋음'],
-  Song: ['송명', '송명에서. 옛 활자처럼 진하고 개성이 강함'],
-  Sans: ['고딕', '부리가 없어 작은 글씨와 화면에 좋음'],
-  Direct: ['직결', '직접 그린 탈네모 고딕. 한 가지 굵기'],
+  Serif: ['명조'],
+  Slab: ['슬래브'],
+  Song: ['송명'],
+  Sans: ['고딕'],
+  Direct: ['직결'],
 };
 const pick = { sets: 3, face: 'Serif', bold: false, italic: false };
 const isDirect = () => pick.face === 'Direct';
@@ -39,18 +39,20 @@ function render() {
   for (const b of document.querySelectorAll('.pk-style button')) { b.setAttribute('aria-pressed', pick[b.dataset.v]); b.disabled = direct; }
   $id('pick-name').textContent = direct ? `${nameOf('Direct')} · 19 KB` : `${nameOf(pick.face, pick.sets)} ${styleName()} · ${KB[fileOf() + '.woff2']} KB`;
 
-  $id('face-grid').replaceChildren(...Object.entries(FACES).map(([k, [name, about]]) => {
+  $id('face-grid').replaceChildren(...Object.entries(FACES).map(([k, [name]]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'face-card'; b.dataset.v = k;
     b.setAttribute('aria-pressed', k === pick.face);
-    const s = document.createElement('span'), n = document.createElement('b'), d = document.createElement('small');
+    const s = document.createElement('span'), n = document.createElement('b');
     s.className = 'face-sample'; s.textContent = '종이 위에 남은 값'; s.style.fontFamily = `"${familyOf(k, pick.sets)}"`;
     if (k === 'Direct') s.style.cssText += 'font-weight:400;font-style:normal';
-    n.textContent = name; d.textContent = about;
-    b.append(s, n, d);
+    n.textContent = name;
+    b.append(s, n);
     return b;
   }));
 
+  // 사이트에는 잉크 기본 스타일만 있어 볼드와 기울임은 깨끗한 서체로 보인다
+  $id('hero').style.fontFamily = direct || pick.bold || pick.italic ? '' : `"${family} Ink", "${family}", serif`;
   const w = $id('dl-woff');
   w.href = pathOf();
   w.textContent = `${nameOf(pick.face, pick.sets)}${direct ? '' : ' ' + styleName()} WOFF2 (${direct ? 19 : KB[fileOf() + '.woff2']} KB)`;
@@ -150,7 +152,7 @@ document.querySelectorAll('[data-zip]').forEach((a) => {
 });
 showGlyphs('jamo'); drawSamples(); syncSound(); render();
 
-// 첫 화면: 받침 없는 글자를 찍고 받침을 더한다. 활자 자리가 고정이라 먼저 찍힌 획은 움직이지 않고, 찍는 자리에 맞춰 종이만 밀린다.
+// 첫 화면: 받침 없는 글자를 찍고 받침을 더한다. 찍는 자리는 그대로고 종이만 밀린다.
 {
   const hero = $id('hero'), text = hero.textContent, steps = [];
   [...text].forEach((ch, i) => {
@@ -158,8 +160,10 @@ showGlyphs('jamo'); drawSamples(); syncSound(); render();
     if (k >= 0 && k < 11172 && k % 28) steps.push(before + String.fromCodePoint(0xac00 + k - k % 28));
     if (ch !== ' ') steps.push(before + ch);
   });
-  document.fonts.load('100px "Orot Sebeol Serif"', text).then(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.activeElement === hero) return;
+  // 잉크 서체가 늦게 오면 움직임 없이 바뀌기만 한다
+  const late = new Promise((r) => setTimeout(r, 1800, 'late'));
+  Promise.race([document.fonts.load('100px "Orot Sebeol Serif Ink"', text), late]).then((got) => {
+    if (got === 'late' || matchMedia('(prefers-reduced-motion: reduce)').matches || document.activeElement === hero) return;
     const ink = document.createRange();
     let timer;
     const stop = () => { clearInterval(timer); hero.classList.remove('typing'); hero.style.transform = ''; hero.textContent = text; removeEventListener('pointerdown', stop); };
@@ -171,7 +175,7 @@ showGlyphs('jamo'); drawSamples(); syncSound(); render();
       hero.style.transform = `translateX(${Math.max(0, hero.clientWidth - ink.getBoundingClientRect().width)}px)`;
     }, 150);
     addEventListener('pointerdown', stop);
-  });
+  }).catch(() => {});
 }
 
 // 고르기 줄은 내려 읽을 때 접히고 올리면 다시 나온다

@@ -87,21 +87,6 @@
     for (const id of all) slug(L, id, styleOf(face.bold, face.italic), ghosts);
   }
 
-  function say(hit, end) {
-    if (!hit) return end ? '다 쳤습니다. 활자는 제자리에서만 찍혔고, 움직인 것은 종이뿐입니다.'
-      : '치기를 누르면 활자가 하나씩 찍힙니다.';
-    const L = strike.lab;
-    if (hit.role === 'cho') return hit.again
-      ? `${hit.letter}을 한 번 더. 활자는 그대로, 종이만 ${L.step} 옆으로.`
-      : `초성 ${hit.letter}. 어떤 모음이 올지 모르는 채 늘 같은 자리에 찍힙니다.`;
-    if (hit.role === 'jung') return hit.push
-      ? `쌍자음 뒤라 종이를 ${hit.push} 더 밀고 모음 ${hit.letter}.`
-      : face.sets === 4 ? (hit.open ? `받침이 없으니 긴 모음 ${hit.letter} 활자.` : `받침이 있으니 짧은 모음 ${hit.letter} 활자.`)
-        : `모음 ${hit.letter}. 받침이 있든 없든 같은 활자입니다.`;
-    return hit.again ? `받침 ${hit.letter}을 이어서. 종이만 ${L.cluster} 옆으로.`
-      : `받침 ${hit.letter}. 위 글자 너비와 상관없이 정해진 자리에.`;
-  }
-
   function showStrike(n, land) {
     const { hits, width } = strike.set, last = hits[n - 1];
     strike.n = n;
@@ -114,7 +99,7 @@
     head.querySelectorAll('.st-box').forEach((b) => b.classList.toggle('hot', !!last && b.dataset.role === last.role));
     $('st-range').value = n;
     $('st-count').textContent = `${n} / ${hits.length}`;
-    $('st-say').textContent = say(last);
+    $('st-say').textContent = '';
     paperTo(last ? last.at : 0);
     if (!last && n === 0) paperTo(0);
     strike.width = width;
@@ -140,7 +125,6 @@
     paperTo(strike.set.width);
     head.querySelectorAll('.hot').forEach((b) => b.classList.remove('hot'));
     strike.els.forEach((e) => e.classList.remove('hot'));
-    $('st-say').textContent = say(null, true);
     syncPlay(false);
   }
 
@@ -199,10 +183,6 @@
       hits.forEach((h) => slug(lab, h.id, styleOf(face.bold, face.italic), svg('g', { class: `du-${h.role}`, transform: `translate(${h.at} 0)` }, root)));
       $(`du-${i + 3}-n`).textContent = lab.slugs.length;
     });
-    $('du-3-d').textContent = '받침이 붙어도 모음 활자는 그대로입니다. 받침이 없으면 아래가 빕니다.';
-    $('du-4-d').textContent = duel.jong
-      ? '받침 자리를 내주려고 짧은 모음 활자를 골라 칩니다.'
-      : '받침이 없으면 긴 모음 활자를 골라 칩니다. 흐린 붉은색이 받침 있을 때의 짧은 모음입니다.';
   }
   const seg = (id, fn) => $(id).addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -302,7 +282,7 @@
     el.style.fontFamily = `"${fam}"`;
     const on = [inkMode, shake && 'ss04'].filter(Boolean).map((x) => `"${x}"`).join(', ');
     el.style.fontFeatureSettings = on;
-    $('ink-note').textContent = inkMode === 'ss03' && !shake ? '설정 없이 나오는 기본 모습' : `font-feature-settings: ${on.replace('"ss03", ', '')}`;
+    $('ink-note').textContent = '';
   }
   seg('ink-mode', (v) => { inkMode = v; inkNear = true; setInk(); });
   $('ink-shake').onclick = (e) => { shake = !shake; e.target.classList.toggle('active', shake); e.target.setAttribute('aria-pressed', shake); inkNear = true; setInk(); };
