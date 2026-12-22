@@ -1,6 +1,6 @@
 # Orot Sebeol · Orot Nebeol
 
-Hangul typefaces built by the rules of a typewriter: every slug always strikes the same spot, and only the paper moves. [한국어](README.md)
+The Hangul typewriter, brought whole to the computer: every slug always strikes the same spot, and only the paper moves. [한국어](README.md)
 
 ![Specimen](docs/specimen.png)
 
