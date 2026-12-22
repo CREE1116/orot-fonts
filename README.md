@@ -60,4 +60,4 @@ Python 3, curl, HarfBuzz(`hb-shape`)가 필요합니다. 원본 서체는 스크
 
 Noto Serif KR(명조), Hahmlet(슬래브), Song Myung(송명), IBM의 OFL 고딕(고딕)에서 활자를 가져와 다시 만들었습니다. 원저작자가 이 서체를 보증하거나 추천하는 것은 아닙니다.
 
-한글 입력기 [오롯](https://github.com/CREE1116/orot)에서 시작했습니다. [써 보기](https://cree1116.github.io/orot/font.html)
+한글 입력기 [오롯](https://github.com/CREE1116/orot)에서 시작했습니다. [서체 사이트](https://cree1116.github.io/orot-fonts/)

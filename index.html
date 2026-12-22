@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>글자, 오롯이. 오롯세벌 · 오롯네벌</title>
+  <meta name="description" content="활자가 늘 같은 자리에 찍히는 타자기의 규칙으로 만든 무료 한글 서체. 명조, 슬래브, 송명, 고딕과 칠 때마다 번졌다 말라 가는 잉크 서체. 개인·상업 모두 무료(SIL OFL 1.1)." />
+  <meta property="og:title" content="오롯세벌 · 오롯네벌" />
+  <meta property="og:description" content="타자기의 규칙으로 만든 무료 한글 서체" />
+  <meta property="og:image" content="https://cree1116.github.io/orot-fonts/docs/ink.png" />
+  <link rel="icon" type="image/svg+xml" href="site/OrotMark.svg" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="web/orot.css?v=1600" />
+  <link rel="stylesheet" href="site/styles.css?v=1" />
+</head>
+<body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand"><img src="site/OrotMark.svg" alt="" /><span>오롯세벌 · 오롯네벌</span></a>
+      <div class="nav-right">
+        <a class="nav-link hide-sm" href="#ink">잉크</a>
+        <a class="nav-link hide-sm" href="#tester">쳐 보기</a>
+        <a class="nav-link hide-sm" href="#install">설치</a>
+        <a class="nav-link hide-sm" href="https://github.com/CREE1116/orot-fonts">GitHub</a>
+        <a class="btn btn-sm" href="#download">받기</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="poster">
+      <div class="wrap">
+        <h1 id="hero" contenteditable="true" spellcheck="false" aria-label="견본 글자, 고쳐 쓸 수 있음">글자, 오롯이.</h1>
+        <div class="poster-foot">
+          <p><b>오롯이</b> [부사] 모자람이 없이 온전하게.<br>오롯세벌은 활자 57개로, 오롯네벌은 71개로 한글 11,172자를 빠짐없이 찍는 무료 타자기 서체입니다.</p>
+          <a class="btn" href="#download">서체 받기</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="picker" role="toolbar" aria-label="서체 고르기">
+      <div class="wrap">
+        <div class="seg" id="pk-sets" role="group" aria-label="벌 수">
+          <button type="button" data-v="3">3벌식</button><button type="button" data-v="4">4벌식</button>
+        </div>
+        <div class="seg" id="pk-face" role="group" aria-label="서체">
+          <button type="button" data-v="Serif">명조</button><button type="button" data-v="Slab">슬래브</button><button type="button" data-v="Song">송명</button><button type="button" data-v="Sans">고딕</button><button type="button" data-v="Direct">직결</button>
+        </div>
+        <div class="seg pk-style" role="group" aria-label="스타일">
+          <button type="button" data-v="bold">볼드</button><button type="button" data-v="italic">기울임</button>
+        </div>
+        <span class="pick-name" id="pick-name" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <section class="sec" id="faces">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>명조, 슬래브, 송명, 고딕, 직결.</h2>
+            <p>활자의 생김새는 달라도 찍는 규칙과 글자 폭은 같습니다. 직결만 폭이 따로입니다. 누르면 페이지 전체가 그 서체로 바뀝니다.</p>
+          </div>
+        </div>
+        <div class="face-grid" id="face-grid"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="uses">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>이렇게 쓰입니다.</h2></div>
+        </div>
+        <div class="uses">
+          <figure><blockquote class="u-letter"><p>잘 지내고 있나요.</p><p>창고에서 오래된 타자기를 찾았습니다. 리본이 거의 말랐는데 몇 글자 치니 다시 번집니다.</p><p>받침이 조금 내려앉습니다. 고치지 않고 이대로 보냅니다.</p></blockquote><figcaption>오롯세벌 명조 잉크, 활자 흔들림 켬</figcaption></figure>
+          <figure><blockquote class="u-book"><b>밤의<br>활자</b><span>짧은 소설 아홉 편</span></blockquote><figcaption>오롯네벌 송명 볼드</figcaption></figure>
+          <figure><blockquote class="u-card"><b>대출 카드</b><div><span>별 헤는 법</span><span>3월 14일</span></div><div><span>종이의 역사</span><span>4월 2일</span></div><div><i>반납을 잊지 마세요</i></div></blockquote><figcaption>오롯네벌 고딕 기본, 볼드, 기울임</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="ink">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>번지고 마르는 것까지, 오롯이.</h2>
+            <p>잉크는 번졌다가 말라 갑니다. 잉크 서체는 활자를 칠 때마다 농도를 아홉 단계 사이에서 옮기며 찍습니다. 같은 글자를 이어 쳐도 모양이 달라집니다. 헐거운 활자처럼 자리가 조금씩 흔들리게 할 수도 있습니다. 문장을 고쳐 써 보세요. 네 서체와 모든 스타일에 있습니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="ink-text" id="ink-text" contenteditable="true" spellcheck="false" aria-label="잉크 견본, 고쳐 쓸 수 있음">하하하하, 오롯이 번지고 마른다</div>
+          <div class="lab-bar">
+            <div class="seg" id="ink-mode" role="group" aria-label="잉크 효과">
+              <button type="button" data-v="ss03" aria-pressed="true">오가며</button><button type="button" data-v="ss01" aria-pressed="false">번짐</button><button type="button" data-v="ss02" aria-pressed="false">덜 찍힘</button><button type="button" data-v="" aria-pressed="false">깨끗하게</button>
+            </div>
+            <button type="button" class="toggle-pill" id="ink-shake" aria-pressed="false">활자 흔들림</button>
+            <span class="meta-note" id="ink-note" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tester">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>직접 쳐 보기.</h2></div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-bar">
+            <div class="tester-controls">
+              <div class="seg pk-style" role="group" aria-label="스타일">
+                <button type="button" data-v="bold">볼드</button><button type="button" data-v="italic">기울임</button>
+              </div>
+              <button type="button" class="toggle-pill" id="ts-ink" aria-pressed="false">잉크</button>
+              <label class="ctrl-group"><span>크기</span><input id="size-range" type="range" min="14" max="104" value="48" /><span id="size-val">48px</span></label>
+              <label class="ctrl-group"><span>행간</span><input id="lh-range" type="range" min="115" max="190" value="144" /><span id="lh-val">1.44</span></label>
+              <label class="ctrl-group"><span>자간</span><input id="ls-range" type="range" min="-8" max="15" value="0" /><span id="ls-val">0.00em</span></label>
+              <button type="button" class="sound-btn on" id="sound-btn" onclick="toggleSound()"><span class="sound-dot"></span><span id="sound-label">소리 켬</span></button>
+            </div>
+            <div class="swatch-group" role="group" aria-label="종이 색">
+              <button type="button" class="swatch paper active" data-sw="paper" onclick="setSwatch('paper')" aria-label="흰 종이"></button>
+              <button type="button" class="swatch carbon" data-sw="carbon" onclick="setSwatch('carbon')" aria-label="먹지"></button>
+              <button type="button" class="swatch red" data-sw="red" onclick="setSwatch('red')" aria-label="붉은 리본"></button>
+            </div>
+          </div>
+          <div class="tester-stage" id="tester-stage">
+            <textarea id="tester-area" class="tester-area" rows="3" spellcheck="false" aria-label="시험지">생각, 오롯이. 네모에 가두지 않은 글자는 종이 위에서 숨을 쉰다.
+Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
+            <div class="sheet-meta"><div class="keys-row" id="samples"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="strike">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>제자리에 찍고, 종이를 옮깁니다.</h2>
+            <p>초성, 모음, 받침은 저마다 정해진 칸에만 찍힙니다. 글자를 바꿔 쳐 보면, 가운데가 맞지 않는 글자가 왜 생기는지 보입니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <svg id="st-svg" viewBox="0 0 1500 800" role="img" aria-label="활자가 하나씩 찍히는 모습">
+            <g id="st-paper"><rect id="st-sheet" x="-420" y="-30" width="2000" height="860" /><g id="st-ink" transform="matrix(1 0 0 -1 0 830)"></g></g>
+            <g id="st-ghosts" transform="matrix(1 0 0 -1 560 830)"></g>
+            <g id="st-head" transform="translate(560 0)"></g>
+          </svg>
+          <div id="st-chips"></div>
+          <p class="lab-say" id="st-say" aria-live="polite"></p>
+          <div class="lab-bar">
+            <input class="text-in" id="st-input" value="까치 값" maxlength="8" spellcheck="false" autocomplete="off" aria-label="칠 글자" />
+            <button type="button" class="btn btn-ribbon btn-sm" id="st-play">치기</button>
+            <button type="button" class="btn btn-outline btn-sm" id="st-step">한 타씩</button>
+            <input id="st-range" type="range" min="0" max="1" value="0" aria-label="타격 순서" />
+            <span id="st-count"></span>
+            <button type="button" class="toggle-pill" id="st-ghost" aria-pressed="false">활자 전부 겹쳐 보기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sets">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>57개로도 모자람이 없습니다.</h2>
+            <p>3벌식은 초성, 모음, 받침 한 벌씩 활자 57개로 모든 글자를 칩니다. 4벌식은 받침이 있을 때 쓰는 모음을 한 벌 더 둡니다. 받침을 붙였다 떼면서 붉은 모음을 보세요.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="duel">
+            <div>
+              <h3>3벌식</h3>
+              <svg viewBox="0 0 660 780" role="img" aria-label="3벌식"><g id="du-3" transform="matrix(1 0 0 -1 0 830)"></g></svg>
+              <p><span>11,172자를 활자</span> <b id="du-3-n"></b><span>개로 칩니다.</span> <span id="du-3-d"></span></p>
+            </div>
+            <div>
+              <h3>4벌식</h3>
+              <svg viewBox="0 0 660 780" role="img" aria-label="4벌식"><g id="du-4" transform="matrix(1 0 0 -1 0 830)"></g></svg>
+              <p><span>11,172자를 활자</span> <b id="du-4-n"></b><span>개로 칩니다.</span> <span id="du-4-d"></span></p>
+            </div>
+          </div>
+          <div class="lab-bar">
+            <div class="seg glyphs" id="du-base" role="group" aria-label="글자">
+              <button type="button" data-v="가" aria-pressed="true">가</button><button type="button" data-v="너" aria-pressed="false">너</button><button type="button" data-v="고" aria-pressed="false">고</button><button type="button" data-v="후" aria-pressed="false">후</button>
+            </div>
+            <div class="seg glyphs" id="du-jong" role="group" aria-label="받침">
+              <button type="button" data-v="0" aria-pressed="true" style="font:14px var(--font)">받침 없음</button><button type="button" data-v="1" aria-pressed="false">ㄱ</button><button type="button" data-v="4" aria-pressed="false">ㄴ</button><button type="button" data-v="16" aria-pressed="false">ㅁ</button><button type="button" data-v="18" aria-pressed="false">ㅄ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="styles">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>볼드는 두 번, 기울임은 헤드를 기울여.</h2>
+            <p>가는 뼈대에 고르게 살을 붙인 것이 기본 굵기입니다. 볼드는 같은 활자를 살짝 비껴 한 번 더 친 것뿐입니다. 그래서 세로획만 굵어집니다. 기울임은 활자가 새겨진 헤드를 기울여 칩니다. 옆으로 밀어 눕힌 글자가 아니라서 가로획도 함께 기웁니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <div class="mx-stage">
+          <svg id="mx-svg" viewBox="-90 -10 1100 910" style="max-height:440px" role="img" aria-label="뼈대에 살을 붙이고 겹쳐 치고 돌린 활자">
+            <g id="mx-ink" transform="matrix(1 0 0 -1 0 860)"></g>
+            <g id="mx-bone" transform="matrix(1 0 0 -1 0 860)"></g>
+            <g id="mx-rule"></g>
+          </svg>
+            <figure>
+              <svg viewBox="-560 -1110 1120 2560" role="img" aria-label="글자가 위아래로 둘 새겨진 헤드가 기우는 모습"><g id="mx-head" transform="matrix(1 0 0 -1 0 0)"></g></svg>
+              <figcaption>활자대의 헤드. 붉은 글자가 시프트</figcaption>
+            </figure>
+          </div>
+          <div class="lab-bar">
+            <div class="seg" id="mx-preset" role="group" aria-label="스타일">
+              <button type="button" data-v="regular">기본</button><button type="button" data-v="bold">볼드</button><button type="button" data-v="italic">기울임</button><button type="button" data-v="bolditalic">볼드 기울임</button>
+            </div>
+            <div class="seg" id="mx-word" role="group" aria-label="낱말">
+              <button type="button" data-v="글밭" aria-pressed="true">글밭</button><button type="button" data-v="뿌리" aria-pressed="false">뿌리</button><button type="button" data-v="오롯이" aria-pressed="false">오롯이</button>
+            </div>
+            <button type="button" class="toggle-pill active" id="mx-bones" aria-pressed="true">뼈대와 원래 자리 보기</button>
+          </div>
+          <div class="knobs">
+            <label><strong><span>살 붙이기</span><span id="mx-grow-v"></span></strong><input id="mx-grow" type="range" min="-11" max="12" step="0.1" /><span>활자를 깎을 때 정하는 굵기입니다. 0이 기본이고, 왼쪽 끝은 뼈대만 남은 상태입니다. 볼드에서도 바뀌지 않습니다.</span></label>
+            <label><strong><span>겹쳐치기</span><span id="mx-strike-v"></span></strong><input id="mx-strike" type="range" min="0" max="40" step="0.5" /><span>종이를 이만큼 옮겨 같은 활자를 또 칩니다. 글자 폭은 그대로입니다.</span></label>
+            <label><strong><span>헤드 기울이기</span><span id="mx-turn-v"></span></strong><input id="mx-turn" type="range" min="0" max="20" step="0.1" /><span>활자대 끝의 헤드에는 글자가 위아래로 둘 새겨져 있고, 위 글자는 시프트로 칩니다. 헤드가 기울면 위 글자는 오른쪽, 아래 글자는 왼쪽으로 밀려서 받침마다 어긋나는 정도가 다릅니다.</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="glyphs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>글자 하나씩 보기.</h2>
+            <p>누르면 크게 보이고 시험지에 더해집니다.</p>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="sheet-bar">
+            <div class="sheet-tabs" role="tablist">
+              <button type="button" class="sheet-tab active" data-gset="jamo" onclick="showGlyphs('jamo')">자음 · 모음</button>
+              <button type="button" class="sheet-tab" data-gset="double" onclick="showGlyphs('double')">쌍자음 · 겹받침</button>
+              <button type="button" class="sheet-tab" data-gset="latin" onclick="showGlyphs('latin')">라틴 · 숫자</button>
+              <button type="button" class="sheet-tab" data-gset="punct" onclick="showGlyphs('punct')">부호 · 낫표</button>
+            </div>
+            <span class="meta-note" id="glyph-toast"></span>
+          </div>
+          <div class="glyph-shell">
+            <div class="glyph-loupe">
+              <div class="loupe-box">
+                <div class="loupe-char" id="loupe-char">깎</div>
+              </div>
+              <div class="loupe-code" id="loupe-code">U+AE4E</div>
+              <div class="loupe-hint">누르면 시험지에 추가</div>
+            </div>
+            <div class="glyph-grid" id="glyph-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="install">
+      <div class="wrap">
+        <div class="sec-head">
+          <div><h2>설치와 사용법.</h2></div>
+        </div>
+        <div class="spec-list">
+          <div class="spec-row"><div class="spec-key">컴퓨터에 설치</div><div class="spec-val"><ol><li>ZIP을 풀고 TTF 파일을 열어 설치합니다.</li><li>켜져 있던 프로그램은 껐다 켭니다. 그래야 새 글꼴을 읽습니다.</li><li>글꼴 목록에서 <b>오롯세벌 명조</b>, <b>오롯네벌 고딕 잉크</b>처럼 고릅니다.</li></ol></div></div>
+          <div class="spec-row"><div class="spec-key">잉크 고르기</div><div class="spec-val"><p>이름에 "잉크"가 붙은 글꼴을 고르면 설정 없이 번졌다 말라 갑니다. 아래는 프로그램의 스타일 세트로 켭니다.</p><p><b>ss01</b> 번짐 · <b>ss02</b> 덜 찍힘 · <b>ss04</b> 활자 흔들림</p><p>폰트는 난수를 쓸 수 없어서, 앞에 친 글자들이 다음 농도를 정합니다. 같은 문장은 늘 같은 모양입니다.</p></div></div>
+          <div class="spec-row"><div class="spec-key">Word</div><div class="spec-val"><p>잉크 서체가 깨끗하게만 나온다면 문서가 <b>호환성 모드</b>로 열린 것입니다. 최신 문서 형식으로 변환하면 잉크가 나옵니다. macOS용 Word에서 확인했고, Windows에서는 아직 확인하지 못했습니다.</p></div></div>
+          <div class="spec-row"><div class="spec-key">웹</div><div class="spec-val"><p>지금 고른 서체의 CSS입니다. 한글 11,172자를 모두 담고도 파일 하나가 24~42 KB입니다. 잉크 서체는 500~770 KB라서 제목에만 쓰는 편이 좋습니다.</p>
+            <div class="cmd-wrap"><pre id="css-snippet"></pre><button type="button" class="btn btn-outline btn-sm" id="copy-css-btn" onclick="copyCss()">복사</button></div>
+            <p><a id="dl-woff" download></a></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="download">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <h2>오롯세벌, 오롯네벌 받기.</h2>
+            <p>무료입니다. 개인, 상업, 웹 어디에나 쓰고 고쳐서 나눌 수 있습니다(SIL OFL 1.1). 폰트 파일만 따로 팔 수는 없습니다.</p>
+          </div>
+        </div>
+        <div class="dl">
+          <div><h3 style="font-family:'Orot Sebeol Serif'">오롯세벌</h3><p>받침 없는 글자가 짧아 리듬이 큽니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotSebeol"></a><a class="btn btn-outline" data-zip="OrotSebeol-Ink"></a></div></div>
+          <div><h3 style="font-family:'Orot Nebeol Serif'">오롯네벌</h3><p>모음이 두 벌이라 글자 키가 더 고릅니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotNebeol"></a><a class="btn btn-outline" data-zip="OrotNebeol-Ink"></a></div></div>
+        </div>
+        <p class="dl-more"><span>두 묶음 모두 명조, 슬래브, 송명, 고딕의 네 스타일이 들어 있습니다.</span><br><a data-zip="Orot-web"></a> · <a href="site/OrotDirect.ttf" download>오롯 직결 TTF (418 KB)</a> · <a href="https://github.com/CREE1116/orot-fonts/releases">버전 기록</a></p>
+        <div class="spec-list" style="margin-top:36px">
+          <div class="spec-row"><div class="spec-key">담긴 글자</div><div class="spec-val"><p>한글 11,172자, 낱자 51자, macOS 분리형 자모, 영문과 숫자, 문장부호와 기호. 묶음마다 기본, 볼드, 기울임, 볼드 기울임이 들어 있습니다.</p></div></div>
+          <div class="spec-row"><div class="spec-key">바탕 서체</div><div class="spec-val"><p>명조는 Noto Serif KR, 슬래브는 함렛(Hahmlet), 송명은 송명(Song Myung), 고딕은 IBM Corp.의 OFL 산세리프를 바탕으로 활자를 다시 만들었습니다. 직결은 직접 그린 한글에 Noto Sans Mono의 영문을 더했습니다.</p></div></div>
+          <div class="spec-row"><div class="spec-key">라이선스</div><div class="spec-val"><p><a href="OFL.txt">SIL Open Font License 1.1</a> · <a href="https://github.com/CREE1116/orot-fonts">소스와 빌드 도구</a></p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>© 2026 Orot</div>
+      <div><a href="https://cree1116.github.io/orot/">한글 입력기 오롯 보러 가기</a></div>
+    </div>
+  </footer>
+
+  <script src="site/typewriter.js"></script>
+  <script src="site/sizes.js?v=1600"></script>
+  <script src="site/lab.js?v=1600"></script>
+  <script src="site/page.js?v=1"></script>
+</body>
+</html>
