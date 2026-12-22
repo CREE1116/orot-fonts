@@ -13,7 +13,7 @@ These are two methods, not two versions. Each comes in Serif, Slab, Song and San
 
 ## Ink fonts
 
-Ink pools, then runs dry. The **Ink** fonts move the ink density between nine levels with every strike, so repeated letters never look identical. They work with no settings, in every face and style; `ss01` (bleed) or `ss02` (light strike) fixes one look, and `ss04` (loose typebars) makes each slug land slightly off, on top of any of them. The density depends on the preceding letters, so the same text always looks the same. Download them separately: `OrotSebeol-Ink.zip`, `OrotNebeol-Ink.zip`.
+Ink pools, then runs dry. The **Ink** fonts move the ink density between nine levels with every strike, so repeated letters never look identical. They work with no settings, in every face and style; `ss01` (bleed) or `ss02` (light strike) fixes one look, and `ss04` (loose typebars) makes each slug land slightly off, on top of any of them. If Word shows clean letters, the document is in Compatibility Mode; convert it to the current format. The density depends on the preceding letters, so the same text always looks the same. Download them separately: `OrotSebeol-Ink.zip`, `OrotNebeol-Ink.zip`.
 
 ![Ink fonts](docs/ink.png)
 
