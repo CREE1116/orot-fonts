@@ -27,7 +27,7 @@ const cssText = () => `@font-face {
   font-display: swap;
 }`;
 
-let lastLab = 'Serif', tsInk = false;
+let lastLab = 'Serif';
 const area = $id('tester-area'), stage = $id('tester-stage');
 // 오롯은 글자가 작게 앉아, 안내 글자로 쓸 때는 한글만 키운 이름을 따로 둔다
 const uiOf = (face, sets) => `${familyOf(face, sets)} UI`;
@@ -48,7 +48,7 @@ function render() {
   main.setProperty('--fs', pick.italic && !direct ? 'italic' : 'normal');
   for (const b of $id('pk-sets').children) { b.setAttribute('aria-pressed', +b.dataset.v === pick.sets); b.disabled = direct; }
   for (const b of $id('pk-face').children) b.setAttribute('aria-pressed', b.dataset.v === pick.face);
-  for (const b of document.querySelectorAll('.pk-style button')) { b.setAttribute('aria-pressed', pick[b.dataset.v]); b.disabled = direct; }
+  for (const b of $id('pk-style').children) { b.setAttribute('aria-pressed', pick[b.dataset.v]); b.disabled = direct; }
   $id('pick-name').textContent = direct ? `${nameOf('Direct')} · 19 KB` : `${nameOf(pick.face, pick.sets)} ${styleName()} · ${KB[fileOf() + '.woff2']} KB`;
 
   $id('face-grid').replaceChildren(...Object.entries(FACES).map(([k, [name]]) => {
@@ -67,17 +67,13 @@ function render() {
   w.href = pathOf();
   w.textContent = `${nameOf(pick.face, pick.sets)}${direct ? '' : ' ' + styleName()} WOFF2 (${direct ? 19 : KB[fileOf() + '.woff2']} KB)`;
   $id('css-snippet').textContent = cssText();
-  area.style.fontFamily = tsInk && !direct ? `"${family} Ink", "${family}"` : '';
-  area.style.fontWeight = area.style.fontStyle = tsInk && !direct ? 'normal' : '';      // 사이트에는 잉크 기본 스타일만 있다
-  $id('ts-ink').disabled = direct;
   if (!direct) lastLab = pick.face;        // 직결은 활자 데이터가 없어 체험은 마지막 서체로 남는다
   const now = { sets: pick.sets, name: lastLab, bold: pick.bold, italic: pick.italic };
   FontLab.set(now); Hero.set(now).catch((e) => console.error(e));
 }
-$id('ts-ink').onclick = (e) => { tsInk = !tsInk; e.target.classList.toggle('active', tsInk); e.target.setAttribute('aria-pressed', tsInk); render(); };
 $id('pk-sets').addEventListener('click', (e) => { if (e.target.dataset.v) { pick.sets = +e.target.dataset.v; render(); } });
 $id('pk-face').addEventListener('click', (e) => { if (e.target.dataset.v) { pick.face = e.target.dataset.v; render(); } });
-document.querySelectorAll('.pk-style').forEach((g) => g.addEventListener('click', (e) => { const k = e.target.dataset.v; if (k) { pick[k] = !pick[k]; render(); } }));
+$id('pk-style').addEventListener('click', (e) => { const k = e.target.dataset.v; if (k) { pick[k] = !pick[k]; render(); } });
 $id('face-grid').addEventListener('click', (e) => {
   const b = e.target.closest('.face-card');
   if (!b) return;
@@ -94,6 +90,25 @@ function copyCss() {
 }
 
 // ── 시험지 ──
+// 시험지와 글자 보기의 서체. 사이트 전체 서체(pick)와 따로 고른다
+const typed = { sets: 3, face: 'Serif', bold: false, italic: false, ink: false };
+function renderTester() {
+  const direct = typed.face === 'Direct', ink = typed.ink && !direct, family = familyOf(typed.face, typed.sets), root = document.documentElement.style;
+  root.setProperty('--t-face', `"${family}", sans-serif`);
+  root.setProperty('--t-fw', typed.bold && !direct ? 700 : 400);
+  root.setProperty('--t-fs', typed.italic && !direct ? 'italic' : 'normal');
+  area.style.fontFamily = ink ? `"${family} Ink", "${family}"` : '';
+  area.style.fontWeight = area.style.fontStyle = ink ? 'normal' : '';      // 사이트에는 잉크 기본 스타일만 있다
+  for (const b of $id('ts-sets').children) { b.setAttribute('aria-pressed', +b.dataset.v === typed.sets); b.disabled = direct; }
+  for (const b of $id('ts-face').children) b.setAttribute('aria-pressed', b.dataset.v === typed.face);
+  for (const b of $id('ts-style').children) { b.setAttribute('aria-pressed', typed[b.dataset.v] && !ink); b.disabled = direct || ink; }
+  $id('ts-ink').setAttribute('aria-pressed', ink); $id('ts-ink').classList.toggle('active', ink); $id('ts-ink').disabled = direct;
+}
+$id('ts-sets').addEventListener('click', (e) => { if (e.target.dataset.v) { typed.sets = +e.target.dataset.v; renderTester(); } });
+$id('ts-face').addEventListener('click', (e) => { if (e.target.dataset.v) { typed.face = e.target.dataset.v; renderTester(); } });
+$id('ts-style').addEventListener('click', (e) => { const k = e.target.dataset.v; if (k) { typed[k] = !typed[k]; renderTester(); } });
+$id('ts-ink').onclick = () => { typed.ink = !typed.ink; renderTester(); };
+renderTester();
 for (const [id, prop, show] of [['size', 'fontSize', (v) => v + 'px'], ['lh', 'lineHeight', (v) => (v / 100).toFixed(2)], ['ls', 'letterSpacing', (v) => (v / 100).toFixed(2) + 'em']]) {
   $id(id + '-range').addEventListener('input', (e) => { area.style[prop] = $id(id + '-val').textContent = show(e.target.value); });
 }

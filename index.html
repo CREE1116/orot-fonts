@@ -19,7 +19,7 @@
     }
   </script>
   <link rel="stylesheet" href="web/orot.css?v=1600" />
-  <link rel="stylesheet" href="site/styles.css?v=13" />
+  <link rel="stylesheet" href="site/styles.css?v=14" />
 </head>
 <body>
 
@@ -49,15 +49,16 @@
       </div>
     </section>
 
-    <div class="picker" role="toolbar" aria-label="서체 고르기">
+    <div class="picker" role="toolbar" aria-label="사이트 전체 서체 고르기">
       <div class="wrap">
+        <span class="pick-label">사이트</span>
         <div class="seg" id="pk-sets" role="group" aria-label="벌 수">
           <button type="button" data-v="3">3벌식</button><button type="button" data-v="4">4벌식</button>
         </div>
         <div class="seg" id="pk-face" role="group" aria-label="서체">
           <button type="button" data-v="Serif">명조</button><button type="button" data-v="Slab">슬래브</button><button type="button" data-v="Song">송명</button><button type="button" data-v="Sans">고딕</button><button type="button" data-v="Direct">직결</button>
         </div>
-        <div class="seg pk-style" role="group" aria-label="스타일">
+        <div class="seg" id="pk-style" role="group" aria-label="사이트 스타일">
           <button type="button" data-v="bold">볼드</button><button type="button" data-v="italic">기울임</button>
         </div>
         <span class="pick-name" id="pick-name" aria-live="polite"></span>
@@ -104,10 +105,17 @@
         <div class="sheet">
           <div class="sheet-bar">
             <div class="tester-controls">
-              <div class="seg pk-style" role="group" aria-label="스타일">
+              <div class="seg" id="ts-sets" role="group" aria-label="시험지 벌 수">
+                <button type="button" data-v="3">3벌식</button><button type="button" data-v="4">4벌식</button>
+              </div>
+              <div class="seg" id="ts-face" role="group" aria-label="시험지 서체">
+                <button type="button" data-v="Serif">명조</button><button type="button" data-v="Slab">슬래브</button><button type="button" data-v="Song">송명</button><button type="button" data-v="Sans">고딕</button><button type="button" data-v="Direct">직결</button>
+              </div>
+              <div class="seg" id="ts-style" role="group" aria-label="시험지 스타일">
                 <button type="button" data-v="bold">볼드</button><button type="button" data-v="italic">기울임</button>
               </div>
               <button type="button" class="toggle-pill" id="ts-ink" aria-pressed="false">잉크</button>
+              <span class="row-break"></span>
               <label class="ctrl-group"><span>크기</span><input id="size-range" type="range" min="14" max="104" value="72" /><span id="size-val">72px</span></label>
               <label class="ctrl-group"><span>행간</span><input id="lh-range" type="range" min="115" max="190" value="144" /><span id="lh-val">1.44</span></label>
               <label class="ctrl-group"><span>자간</span><input id="ls-range" type="range" min="-8" max="15" value="0" /><span id="ls-val">0.00em</span></label>
@@ -279,6 +287,6 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
   <script src="site/sizes.js?v=1600"></script>
   <script src="site/lab.js?v=1603"></script>
   <script src="site/hero.js?v=4"></script>
-  <script src="site/page.js?v=8"></script>
+  <script src="site/page.js?v=9"></script>
 </body>
 </html>

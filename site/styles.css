@@ -625,9 +625,9 @@ input[type="range"] { accent-color: var(--ribbon); cursor: pointer; }
   outline: none;
   resize: vertical;
   background: transparent;
-  font-family: var(--direct);
-  font-weight: var(--fw);
-  font-style: var(--fs);
+  font-family: var(--t-face);
+  font-weight: var(--t-fw);
+  font-style: var(--t-fs);
   font-size: 48px;
   line-height: 1.44;
   letter-spacing: 0em;
@@ -665,9 +665,9 @@ input[type="range"] { accent-color: var(--ribbon); cursor: pointer; }
   margin-bottom: 14px;
 }
 .loupe-char {
-  font-family: var(--direct);
-  font-weight: var(--fw);
-  font-style: var(--fs);
+  font-family: var(--t-face);
+  font-weight: var(--t-fw);
+  font-style: var(--t-fs);
   font-size: 92px;
   line-height: 1;
   color: var(--ink);
@@ -694,9 +694,9 @@ input[type="range"] { accent-color: var(--ribbon); cursor: pointer; }
   border: 1px solid var(--rule);
   border-radius: 8px;
   background: var(--paper);
-  font-family: var(--direct);
-  font-weight: var(--fw);
-  font-style: var(--fs);
+  font-family: var(--t-face);
+  font-weight: var(--t-fw);
+  font-style: var(--t-fs);
   font-size: 24px;
   color: var(--ink);
   display: flex;
@@ -905,3 +905,7 @@ body { font-weight: var(--fw, 400); font-style: var(--fs, normal); }
 :where([data-theme="dark"]) .u-letter { background: #e3dcca; } :where([data-theme="dark"]) .u-card { background: #b9af9a; } :where([data-theme="dark"]) .u-book { background: #7d3325; }
 #install .cmd-wrap + p { margin-top: 18px; }
 .theme-btn { width: 36px; height: 36px; flex: none; border: 0; border-radius: 50%; cursor: pointer; } .theme-btn::before { inset: 9px; }
+.pick-label { flex: none; padding-top: 5px; font-size: 15px; color: var(--ink-2); }
+.tester-controls { gap: 10px 14px; } .tester-controls .seg { max-width: 100%; }
+.row-break { flex-basis: 100%; height: 0; }
+@media (min-width: 821px) { #tester .sheet-bar { flex-wrap: nowrap; align-items: flex-end; } #tester .tester-controls { flex: 1; min-width: 0; } #tester .swatch-group { flex: none; padding-bottom: 4px; } }
