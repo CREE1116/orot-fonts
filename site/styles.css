@@ -441,7 +441,7 @@ button.keycap:hover {
    Only newly stamped ink settles cleanly and the caret stays solid while typing. */
 
 .sec { scroll-margin-top: 90px; }
-main { --fw: 400; --fs: normal; font-synthesis: none; }
+:root { --fw: 400; --fs: normal; font-synthesis: none; }
 .sec-head h2, .face-sample, .ink-text { font-family: var(--direct); }
 
 
