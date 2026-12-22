@@ -29,10 +29,21 @@ const cssText = () => `@font-face {
 
 let lastLab = 'Serif', tsInk = false;
 const area = $id('tester-area'), stage = $id('tester-stage');
+// 오롯은 글자가 작게 앉아, 안내 글자로 쓸 때는 한글만 키운 이름을 따로 둔다
+const uiOf = (face, sets) => `${familyOf(face, sets)} UI`;
+{
+  const rule = (name, file, size, w, s) => `@font-face { font-family: "${name}"; font-weight: ${w}; font-style: ${s}; src: url("${file}.woff2") format("woff2"); size-adjust: ${size}%; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; font-display: swap; }`;
+  const el = document.createElement('style');
+  el.textContent = rule(uiOf('Direct'), 'site/OrotDirect', 125, '400 700', 'normal') + Object.keys(FACES).filter((f) => f !== 'Direct').flatMap((f) => [3, 4].flatMap((n) =>
+    [['', 400, 'normal'], ['-Bold', 700, 'normal'], ['-Italic', 400, 'italic'], ['-BoldItalic', 700, 'italic']].map(([x, w, s]) => rule(uiOf(f, n), `web/Orot${SETS[n]}-${f}${x}`, 150, w, s)))).join('');
+  document.head.append(el);
+}
+
 function render() {
-  const direct = isDirect(), main = $id('top').style, family = familyOf(pick.face, pick.sets);
-  $id('top').dataset.sets = pick.sets;
+  const direct = isDirect(), main = document.documentElement.style, family = familyOf(pick.face, pick.sets);
+  document.documentElement.dataset.sets = pick.sets;
   main.setProperty('--direct', `"${family}", var(--font)`);
+  for (const n of [3, 4]) main.setProperty(`--font-${n}`, `"${uiOf(pick.face, n)}", "${familyOf(pick.face, n)}", sans-serif`);
   main.setProperty('--fw', pick.bold && !direct ? 700 : 400);
   main.setProperty('--fs', pick.italic && !direct ? 'italic' : 'normal');
   for (const b of $id('pk-sets').children) { b.setAttribute('aria-pressed', +b.dataset.v === pick.sets); b.disabled = direct; }

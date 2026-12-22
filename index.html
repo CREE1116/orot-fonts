@@ -10,7 +10,7 @@
   <meta property="og:image" content="https://cree1116.github.io/orot-fonts/docs/ink.png" />
   <link rel="icon" type="image/svg+xml" href="site/OrotMark.svg" />
   <link rel="stylesheet" href="web/orot.css?v=1600" />
-  <link rel="stylesheet" href="site/styles.css?v=7" />
+  <link rel="stylesheet" href="site/styles.css?v=8" />
 </head>
 <body>
 
@@ -118,6 +118,33 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
       </div>
     </section>
 
+    <section class="sec" id="glyphs">
+      <div class="wrap">
+        <div class="sec-head"><h2>글자 보기</h2><p>누르면 위 시험지에 더해집니다.</p></div>
+        <div class="sheet">
+          <div class="sheet-bar">
+            <div class="sheet-tabs" role="tablist">
+              <button type="button" class="sheet-tab active" data-gset="jamo" onclick="showGlyphs('jamo')">자음 · 모음</button>
+              <button type="button" class="sheet-tab" data-gset="double" onclick="showGlyphs('double')">쌍자음 · 겹받침</button>
+              <button type="button" class="sheet-tab" data-gset="latin" onclick="showGlyphs('latin')">라틴 · 숫자</button>
+              <button type="button" class="sheet-tab" data-gset="punct" onclick="showGlyphs('punct')">부호 · 낫표</button>
+            </div>
+            <span class="meta-note" id="glyph-toast"></span>
+          </div>
+          <div class="glyph-shell">
+            <div class="glyph-loupe">
+              <div class="loupe-box">
+                <div class="loupe-char" id="loupe-char">깎</div>
+              </div>
+              <div class="loupe-code" id="loupe-code">U+AE4E</div>
+              
+            </div>
+            <div class="glyph-grid" id="glyph-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="strike">
       <div class="wrap">
         <div class="sec-head"><h2>활자가 찍히는 자리</h2><p>초성, 모음, 받침은 늘 정해진 칸에 찍힙니다.</p></div>
@@ -202,33 +229,6 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
       </div>
     </section>
 
-    <section class="sec" id="glyphs">
-      <div class="wrap">
-        <div class="sec-head"><h2>글자 보기</h2><p>누르면 위 시험지에 더해집니다.</p></div>
-        <div class="sheet">
-          <div class="sheet-bar">
-            <div class="sheet-tabs" role="tablist">
-              <button type="button" class="sheet-tab active" data-gset="jamo" onclick="showGlyphs('jamo')">자음 · 모음</button>
-              <button type="button" class="sheet-tab" data-gset="double" onclick="showGlyphs('double')">쌍자음 · 겹받침</button>
-              <button type="button" class="sheet-tab" data-gset="latin" onclick="showGlyphs('latin')">라틴 · 숫자</button>
-              <button type="button" class="sheet-tab" data-gset="punct" onclick="showGlyphs('punct')">부호 · 낫표</button>
-            </div>
-            <span class="meta-note" id="glyph-toast"></span>
-          </div>
-          <div class="glyph-shell">
-            <div class="glyph-loupe">
-              <div class="loupe-box">
-                <div class="loupe-char" id="loupe-char">깎</div>
-              </div>
-              <div class="loupe-code" id="loupe-code">U+AE4E</div>
-              
-            </div>
-            <div class="glyph-grid" id="glyph-grid"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="sec" id="install">
       <div class="wrap">
         <div class="sec-head"><h2>설치</h2></div>
@@ -271,6 +271,6 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
   <script src="site/sizes.js?v=1600"></script>
   <script src="site/lab.js?v=1602"></script>
   <script src="site/hero.js?v=3"></script>
-  <script src="site/page.js?v=5"></script>
+  <script src="site/page.js?v=6"></script>
 </body>
 </html>
