@@ -888,3 +888,20 @@ body { font-weight: var(--fw, 400); font-style: var(--fs, normal); }
 #ink-text { font-weight: 400; font-style: normal; }  /* 사이트에는 잉크 기본 스타일만 있다 */
 /* 여덟 글자가 어느 창에서나 한 줄에 들도록 본문 폭에 맞춘다 */
 #ink .wrap { container-type: inline-size; } #ink .ink-text { font-size: min(20.4cqi, 46svh); }
+
+/* ── 어두운 화면: 방만 어둡고 종이는 종이로 남는다. 찍힌 글자는 늘 종이 위의 먹이다 ───────────── */
+#hero { background: #fbf8ef; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --paper: #1e1c19; --sheet: #2a2723; --ink: #e8e1d1; --ink-2: #b8af9f; --ink-3: #8b8376; --ribbon: #b04a35; --ribbon-soft: rgba(196, 96, 74, 0.2); --rule: rgba(232, 225, 209, 0.16); --rule-strong: rgba(232, 225, 209, 0.36); --key: #38332c; }
+  #hero { background: #e3dcca; }
+  #faces, #strike { background: #26231f; --paper: #26231f; }
+  #glyphs { --paper: #1e1c19; }
+  #ink, .footer { background: #131210; --paper: #131210; --sheet: #131210; }
+  .btn:hover { background: #fff; color: #1e1c19; } .btn-ribbon:hover { background: #c4573f; color: #fff; }
+  .face-card:hover { background: #312d27; } .face-card[aria-pressed="true"] { background: var(--ribbon); }
+  /* 종이 */
+  .lab, .sheet, .tester-stage, #download .dl > div { color-scheme: light; --paper: #d3cbb8; --sheet: #e3dcca; --ink: #24221f; --ink-2: #4f4a42; --ink-3: #7c7567; --ribbon: #a63d2a; --ribbon-soft: rgba(166, 61, 42, 0.12); --rule: rgba(50, 42, 28, 0.2); --rule-strong: rgba(50, 42, 28, 0.45); color: var(--ink); }
+  #ink .lab { color-scheme: dark; --paper: #131210; --sheet: #131210; --ink: #fff; --ink-2: #bdbdbd; --ink-3: #8a8a8a; --ribbon: #d8ccb2; --rule: rgba(255, 255, 255, 0.2); --rule-strong: rgba(255, 255, 255, 0.4); }
+  .glyph-cell { background: #ece6d7; }
+  .u-letter { background: #e3dcca; } .u-card { background: #b9af9a; } .u-book { background: #7d3325; }
+}

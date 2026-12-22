@@ -88,7 +88,6 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
     // 찍는 자리는 화면에 고정이고, 모눈이 인쇄된 종이가 글자와 함께 밀린다
     const ox = spot - x * S, oy = base - y * S, step = GRID * S;
-    c.fillStyle = '#fbf8ef'; c.fillRect(0, 0, W, H);
     for (const bold of [false, true]) {
       c.beginPath();
       for (let n = Math.ceil(-ox / step); ox + n * step < W; n++) if ((n % 8 === 0) === bold) { c.moveTo(ox + n * step, 0); c.lineTo(ox + n * step, H); }
