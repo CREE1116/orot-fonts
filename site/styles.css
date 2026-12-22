@@ -886,3 +886,5 @@ body { font-weight: var(--fw, 400); font-style: var(--fs, normal); }
 .glyph-grid button { padding-top: 0.5em; }
 @media (max-width: 820px) { .glyph-loupe { display: none; } }
 #ink-text { font-weight: 400; font-style: normal; }  /* 사이트에는 잉크 기본 스타일만 있다 */
+/* 여덟 글자가 어느 창에서나 한 줄에 들도록 본문 폭에 맞춘다 */
+#ink .wrap { container-type: inline-size; } #ink .ink-text { font-size: min(20.4cqi, 46svh); }
