@@ -181,7 +181,6 @@
       const root = svg('g', { transform: `translate(${330 - width / 2} 0)` }, g);
       if (i && duel.jong === 0) lab.closed[v].forEach((id) => slug(lab, id, styleOf(false, face.italic), svg('g', { class: 'du-shadow' }, root)));
       hits.forEach((h) => slug(lab, h.id, styleOf(face.bold, face.italic), svg('g', { class: `du-${h.role}`, transform: `translate(${h.at} 0)` }, root)));
-      $(`du-${i + 3}-n`).textContent = lab.slugs.length;
     });
   }
   const seg = (id, fn) => $(id).addEventListener('click', (e) => {

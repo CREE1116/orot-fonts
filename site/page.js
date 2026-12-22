@@ -148,6 +148,8 @@ function showGlyphs(key) {
     b.onmouseenter = b.onfocus = () => inspectGlyph(ch);
     b.onclick = () => {
       inspectGlyph(ch); area.value += ch;
+      area.scrollTop = area.scrollHeight;
+      $id('tester-stage').animate([{ boxShadow: 'inset 0 0 0 7px var(--ribbon)' }, { boxShadow: 'inset 0 0 0 0 var(--ribbon)' }], { duration: 650, easing: 'ease-out' });
       $id('glyph-toast').textContent = `시험지에 ${ch} 추가`;
       clearTimeout(toast); toast = setTimeout(() => { $id('glyph-toast').textContent = ''; }, 1400);
     };
@@ -171,4 +173,13 @@ showGlyphs('jamo'); drawSamples(); syncSound(); render();
     if (Math.abs(scrollY - at) < 6) return;
     bar.classList.toggle('away', scrollY > at && bar.getBoundingClientRect().top <= 0); at = scrollY;
   }, { passive: true });
+}
+
+// 밝기 버튼: 누르면 고른 쪽을 기억한다
+{
+  const root = document.documentElement, b = $id('theme-btn');
+  const show = () => b.setAttribute('aria-pressed', root.dataset.theme === 'dark');
+  b.onclick = () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('orot-theme', root.dataset.theme); } catch {} };
+  new MutationObserver(show).observe(root, { attributeFilter: ['data-theme'] });
+  show();
 }

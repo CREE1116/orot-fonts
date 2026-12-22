@@ -9,8 +9,17 @@
   <meta property="og:description" content="타자기를 컴퓨터로 온전히 옮긴 무료 한글 서체" />
   <meta property="og:image" content="https://cree1116.github.io/orot-fonts/docs/ink.png" />
   <link rel="icon" type="image/svg+xml" href="site/OrotMark.svg" />
+  <script>
+    // 고른 적이 없으면 기기 설정을 따른다. 그리기 전에 정해야 흰 화면이 번쩍이지 않는다
+    {
+      const device = matchMedia('(prefers-color-scheme: dark)');
+      const saved = () => { try { return localStorage.getItem('orot-theme'); } catch { return null; } };
+      const apply = () => { document.documentElement.dataset.theme = saved() || (device.matches ? 'dark' : 'light'); };
+      apply(); device.addEventListener('change', apply);
+    }
+  </script>
   <link rel="stylesheet" href="web/orot.css?v=1600" />
-  <link rel="stylesheet" href="site/styles.css?v=11" />
+  <link rel="stylesheet" href="site/styles.css?v=13" />
 </head>
 <body>
 
@@ -22,6 +31,7 @@
         <a class="nav-link hide-sm" href="#tester">쳐 보기</a>
         <a class="nav-link hide-sm" href="#install">설치</a>
         <a class="nav-link hide-sm" href="https://github.com/CREE1116/orot-fonts">GitHub</a>
+        <button type="button" class="theme-btn" id="theme-btn" aria-label="어두운 화면" aria-pressed="false"></button>
         <a class="btn btn-sm" href="#download">받기</a>
       </div>
     </div>
@@ -33,7 +43,7 @@
       <canvas id="hero" aria-hidden="true"></canvas>
       <div class="wrap">
         <div class="poster-foot">
-          <p><b>오롯이</b> [부사] 모자람이 없이 온전하게.<br>타자기로 친 글자를 컴퓨터에서 쓰는 한글 서체입니다.</p>
+          <p>타자기로 친 글자를 컴퓨터에서 쓰는 한글 서체입니다.</p>
           <a class="btn" href="#download">서체 받기</a>
         </div>
       </div>
@@ -56,7 +66,7 @@
 
     <section class="sec" id="faces">
       <div class="wrap">
-        <div class="sec-head"><h2>서체 다섯 가지</h2><p>누르면 페이지 전체가 그 서체로 바뀝니다.</p></div>
+        <div class="sec-head"><h2>서체 다섯 가지</h2></div>
         <div class="face-grid" id="face-grid"></div>
       </div>
     </section>
@@ -74,7 +84,7 @@
 
     <section class="sec" id="ink">
       <div class="wrap">
-        <div class="sec-head"><h2>잉크 서체</h2><p>칠 때마다 번지고 마르는 정도가 달라집니다.</p></div>
+        <div class="sec-head"><h2>잉크 서체</h2></div>
         <div class="lab">
           <div class="ink-text" id="ink-text" contenteditable="true" spellcheck="false" aria-label="잉크 견본, 고쳐 쓸 수 있음">하하하하하하하하</div>
           <div class="lab-bar">
@@ -120,7 +130,7 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
 
     <section class="sec" id="glyphs">
       <div class="wrap">
-        <div class="sec-head"><h2>글자 보기</h2><p>누르면 위 시험지에 더해집니다.</p></div>
+        <div class="sec-head"><h2>글자 보기</h2></div>
         <div class="sheet">
           <div class="sheet-bar">
             <div class="sheet-tabs" role="tablist">
@@ -176,12 +186,10 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
             <div data-sets="3">
               <h3>3벌식</h3>
               <svg viewBox="0 0 660 780" role="img" aria-label="3벌식"><g id="du-3" transform="matrix(1 0 0 -1 0 830)"></g></svg>
-              <p>활자 <b id="du-3-n"></b>개</p>
             </div>
             <div data-sets="4">
               <h3>4벌식</h3>
               <svg viewBox="0 0 660 780" role="img" aria-label="4벌식"><g id="du-4" transform="matrix(1 0 0 -1 0 830)"></g></svg>
-              <p>활자 <b id="du-4-n"></b>개</p>
             </div>
           </div>
           <div class="lab-bar">
@@ -229,6 +237,22 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
       </div>
     </section>
 
+    <section class="sec" id="download">
+      <div class="wrap">
+        <div class="sec-head"><h2>받기</h2><p>개인, 상업 모두 무료입니다. 묶음마다 명조, 슬래브, 송명, 고딕이 네 스타일씩 들어 있고, 직결은 따로 받습니다.</p></div>
+        <div class="dl">
+          <div data-sets="3"><h3 style="font-family:'Orot Sebeol Serif'">오롯세벌</h3><p>활자 57개. 받침 없는 글자가 짧아 들쭉날쭉합니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotSebeol"></a><a class="btn btn-outline" data-zip="OrotSebeol-Ink"></a></div></div>
+          <div data-sets="4"><h3 style="font-family:'Orot Nebeol Serif'">오롯네벌</h3><p>활자 71개. 글자 키가 더 고릅니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotNebeol"></a><a class="btn btn-outline" data-zip="OrotNebeol-Ink"></a></div></div>
+        </div>
+        <p class="dl-more"><a data-zip="Orot-web"></a> · <a href="site/OrotDirect.ttf" download>오롯 직결 TTF (418 KB)</a> · <a href="https://github.com/CREE1116/orot-fonts/releases">버전 기록</a></p>
+        <div class="spec-list" style="margin-top:36px">
+          <div class="spec-row"><div class="spec-key">담긴 글자</div><div class="spec-val"><p>한글 11,172자, 낱자, macOS 분리형 자모, 영문, 숫자, 부호</p></div></div>
+          <div class="spec-row"><div class="spec-key">바탕 서체</div><div class="spec-val"><p>명조 Noto Serif KR · 슬래브 Hahmlet · 송명 Song Myung · 고딕 IBM Corp.의 OFL 산세리프 · 직결 자체 제작, 영문 Noto Sans Mono</p></div></div>
+          <div class="spec-row"><div class="spec-key">라이선스</div><div class="spec-val"><p><a href="OFL.txt">SIL Open Font License 1.1</a>, 개인·상업 무료 · <a href="https://github.com/CREE1116/orot-fonts">소스와 빌드 도구</a></p></div></div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="install">
       <div class="wrap">
         <div class="sec-head"><h2>설치</h2></div>
@@ -239,22 +263,6 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
           <div class="spec-row"><div class="spec-key">웹</div><div class="spec-val">
             <div class="cmd-wrap"><pre id="css-snippet"></pre><button type="button" class="btn btn-outline btn-sm" id="copy-css-btn" onclick="copyCss()">복사</button></div>
             <p><a id="dl-woff" download></a></p></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="download">
-      <div class="wrap">
-        <div class="sec-head"><h2>받기</h2><p>개인, 상업 모두 무료입니다. 묶음마다 명조, 슬래브, 송명, 고딕이 네 스타일씩 들어 있습니다.</p></div>
-        <div class="dl">
-          <div data-sets="3"><h3 style="font-family:'Orot Sebeol Serif'">오롯세벌</h3><p>활자 57개. 받침 없는 글자가 짧아 들쭉날쭉합니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotSebeol"></a><a class="btn btn-outline" data-zip="OrotSebeol-Ink"></a></div></div>
-          <div data-sets="4"><h3 style="font-family:'Orot Nebeol Serif'">오롯네벌</h3><p>활자 71개. 글자 키가 더 고릅니다.</p><div class="hero-cta"><a class="btn btn-ribbon" data-zip="OrotNebeol"></a><a class="btn btn-outline" data-zip="OrotNebeol-Ink"></a></div></div>
-        </div>
-        <p class="dl-more"><a data-zip="Orot-web"></a> · <a href="site/OrotDirect.ttf" download>오롯 직결 TTF (418 KB)</a> · <a href="https://github.com/CREE1116/orot-fonts/releases">버전 기록</a></p>
-        <div class="spec-list" style="margin-top:36px">
-          <div class="spec-row"><div class="spec-key">담긴 글자</div><div class="spec-val"><p>한글 11,172자, 낱자, macOS 분리형 자모, 영문, 숫자, 부호</p></div></div>
-          <div class="spec-row"><div class="spec-key">바탕 서체</div><div class="spec-val"><p>명조 Noto Serif KR · 슬래브 Hahmlet · 송명 Song Myung · 고딕 IBM Corp.의 OFL 산세리프 · 직결 자체 제작, 영문 Noto Sans Mono</p></div></div>
-          <div class="spec-row"><div class="spec-key">라이선스</div><div class="spec-val"><p><a href="OFL.txt">SIL Open Font License 1.1</a>, 개인·상업 무료 · <a href="https://github.com/CREE1116/orot-fonts">소스와 빌드 도구</a></p></div></div>
         </div>
       </div>
     </section>
@@ -269,8 +277,8 @@ Google에서 찾은 값 · 「한글 타자기」 `Orot`</textarea>
 
   <script src="site/typewriter.js"></script>
   <script src="site/sizes.js?v=1600"></script>
-  <script src="site/lab.js?v=1602"></script>
+  <script src="site/lab.js?v=1603"></script>
   <script src="site/hero.js?v=4"></script>
-  <script src="site/page.js?v=6"></script>
+  <script src="site/page.js?v=8"></script>
 </body>
 </html>
