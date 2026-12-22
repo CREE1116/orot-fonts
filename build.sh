@@ -12,13 +12,15 @@ $P tools/build_family.py build $names
 rm -f build/*.json                       # 웹 체험용 데이터라 배포에는 필요 없다
 $P tools/check_family.py build
 ls build/*.ttf | xargs -P 6 -n 6 $P tools/check_rules.py
+$P tools/add_ink_features.py build/*.ttf build/ink
+ls build/*.ttf | xargs -P 6 -I{} $P tools/check_ink.py {} build/ink
 for n in Sebeol Nebeol; do
-  $P tools/add_ink_features.py build/Orot$n-Serif.ttf build/ink
-  $P tools/check_ink.py build/Orot$n-Serif.ttf build/ink/Orot$n-SerifInk.ttf
-  mkdir -p fonts/Orot$n web
-  cp build/Orot$n-*.ttf build/ink/Orot$n-SerifInk.ttf fonts/Orot$n/
-  cp build/Orot$n-*.woff2 build/ink/Orot$n-SerifInk.woff2 web/
-  zip -q -j -X dist/Orot$n.zip fonts/Orot$n/*.ttf OFL.txt README.md
+  mkdir -p fonts/Orot$n
+  cp build/Orot$n-*.ttf fonts/Orot$n/
+  zip -q -j -X dist/Orot$n.zip build/Orot$n-*.ttf OFL.txt README.md
+  zip -q -j -X dist/Orot$n-Ink.zip build/ink/Orot$n-*.ttf OFL.txt README.md     # 커서 저장소에는 넣지 않고 배포본으로만 낸다
 done
-zip -q -j -X dist/Orot-web.zip web/* OFL.txt
+mkdir -p web
+cp build/*.woff2 web/
+zip -q -j -X dist/Orot-web.zip web/*.woff2 build/ink/*.woff2 web/orot.css OFL.txt
 ls -l dist

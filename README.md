@@ -18,17 +18,31 @@
 - 서체마다 기본, 볼드, 기울임, 볼드 기울임
 - 현대 한글 11,172자와 로마자, 숫자, 문장부호
 - **볼드**는 같은 활자를 조금 비켜 두 번 친 것이고, **기울임**은 타자기 헤드가 기운 채로 찍힌 것입니다. 획을 따로 굵게 하거나 비스듬히 밀지 않았습니다.
-- **명조 잉크** `Serif Ink`는 잉크가 묻은 모양을 스타일 세트로 켭니다: `ss01` 번짐, `ss02` 덜 찍힘, `ss03` 고르지 않게
+
+## 잉크 서체
+
+타자기로 친 글은 잉크가 번졌다가 말라 갑니다. **잉크** 서체는 활자를 칠 때마다 농도를 아홉 단계 사이에서 조금씩 옮기며 찍어서, 같은 글자를 이어 쳐도 똑같은 모양이 나오지 않습니다.
+
+![잉크 서체 견본](docs/ink.png)
+
+- 네 서체의 모든 스타일에 있고, `오롯세벌 명조 잉크`처럼 이름 뒤에 "잉크"가 붙습니다.
+- **설정 없이 글꼴만 고르면 됩니다.** 한 가지로 고정하려면 스타일 세트를 켭니다: `ss01` 번짐, `ss02` 덜 찍힘
+- `ss04` **활자 흔들림**을 켜면 닳은 활자처럼 저마다 조금씩 비켜 찍힙니다. 위의 어느 것과도 겹쳐 쓸 수 있습니다.
+- 어떤 농도로 찍힐지는 앞에 친 글자들이 정합니다. 그래서 같은 문장은 늘 같은 모양이고, 앞 글자를 고치면 뒤의 모양도 바뀝니다.
+- 파일 하나가 2MB 남짓으로 커서 따로 받습니다: `OrotSebeol-Ink.zip`, `OrotNebeol-Ink.zip`
 
 ## 설치
 
-`fonts/OrotSebeol` 또는 `fonts/OrotNebeol`의 TTF를 설치하면 글꼴 목록에 `오롯세벌 명조`, `오롯네벌 고딕`처럼 나타납니다. 프로그램에 따라 `Orot Sebeol Serif` 같은 영문 이름으로 보일 수 있습니다. Word처럼 이미 켜져 있던 프로그램은 껐다 켜야 새 글꼴을 읽습니다.
+[배포 페이지](https://github.com/CREE1116/orot-fonts/releases/latest)에서 ZIP을 받아 TTF를 설치하면 글꼴 목록에 `오롯세벌 명조`, `오롯네벌 고딕`처럼 나타납니다. 프로그램에 따라 `Orot Sebeol Serif` 같은 영문 이름으로 보일 수 있습니다. Word처럼 이미 켜져 있던 프로그램은 껐다 켜야 새 글꼴을 읽습니다.
 
-웹에서는 `web/` 폴더를 올리고 씁니다.
+웹에서는 `Orot-web.zip`을 풀어 올리고 씁니다.
 
 ```html
 <link rel="stylesheet" href="web/orot.css">
-<style>body { font-family: "Orot Sebeol Serif", serif; }</style>
+<style>
+  body { font-family: "Orot Sebeol Serif", serif; }
+  h1   { font-family: "Orot Sebeol Serif Ink", serif; font-feature-settings: "ss04"; } /* 잉크 + 활자 흔들림 */
+</style>
 ```
 
 ## 직접 빌드하기

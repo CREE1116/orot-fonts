@@ -9,8 +9,15 @@ Hangul typefaces built by the rules of a typewriter: every slug always strikes t
 
 These are two methods, not two versions. Each comes in Serif, Slab, Song and Sans, with Regular, Bold, Italic and Bold Italic, covering all 11,172 modern Hangul syllables plus Latin, digits and punctuation.
 
-**Bold** is the same slug struck twice, slightly offset. **Italic** is the typebar head striking while tilted. **Serif Ink** adds ink effects as stylistic sets: `ss01` bleed, `ss02` faint, `ss03` uneven.
+**Bold** is the same slug struck twice, slightly offset. **Italic** is the typebar head striking while tilted.
 
-Install the TTFs in `fonts/` (restart apps such as Word that were already open), or serve `web/` and link `web/orot.css`. To rebuild, run `./build.sh` (needs Python 3, curl and HarfBuzz).
+## Ink fonts
+
+Ink pools, then runs dry. The **Ink** fonts move the ink density between nine levels with every strike, so repeated letters never look identical. They work with no settings, in every face and style; `ss01` (bleed) or `ss02` (light strike) fixes one look, and `ss04` (loose typebars) makes each slug land slightly off, on top of any of them. The density depends on the preceding letters, so the same text always looks the same. Download them separately: `OrotSebeol-Ink.zip`, `OrotNebeol-Ink.zip`.
+
+![Ink fonts](docs/ink.png)
+
+
+Install the TTFs from the [latest release](https://github.com/CREE1116/orot-fonts/releases/latest) (restart apps such as Word that were already open), or serve the contents of `Orot-web.zip` and link `web/orot.css`. To rebuild, run `./build.sh` (needs Python 3, curl and HarfBuzz).
 
 Licensed under the [SIL Open Font License 1.1](OFL.txt). Derived from Noto Serif KR, Hahmlet, Song Myung and an OFL sans by IBM; their authors do not endorse these fonts.
